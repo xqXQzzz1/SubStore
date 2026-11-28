@@ -117,7 +117,7 @@ dns:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
   nameserver-policy:
-    "rule-set:cn_domain,private_domain,steamcn_domain,microsoftcn_domain,applecn_domain":
+    "rule-set:cn_domain,private_domain,microsoftcn_domain,applecn_domain":
       - https://dns.alidns.com/dns-query#disable-qtype-65=true
       - https://doh.pub/dns-query#disable-qtype-65=true
     "rule-set:fakeipfilter_!cn":
@@ -133,8 +133,6 @@ dns:
     - rule-set:private_domain
     - rule-set:cn_domain
     - rule-set:microsoftcn_domain
-    - rule-set:applecn_domain
-    - rule-set:steamcn_domain
 
 proxies:
   - name: "🟢 直连"
