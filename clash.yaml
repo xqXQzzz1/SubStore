@@ -130,7 +130,7 @@ dns:
     geoip: true
     geoip-code: CN
   fake-ip-filter:
-    - rule-set:private_domain1
+    - rule-set:private_domain
     - rule-set:cn_domain
     - rule-set:microsoftcn_domain
     - rule-set:applecn_domain
