@@ -144,7 +144,7 @@ proxy-groups:
       name: ♻️ 自动选择,
       type: url-test,
       lazy: false,
-      url: https://www.google.com/generate_204,
+      url: http://www.google.com/generate_204,
       use: [autoGroups],
       interval: 3600,
       tolerance: 100,
