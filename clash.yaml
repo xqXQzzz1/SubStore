@@ -7,7 +7,7 @@ proxy-providers:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 43200
-    proxy: 🟢 直连
+    proxy: 直连
     url: "oldurl"
   autoGroups:
     type: http
@@ -16,7 +16,7 @@ proxy-providers:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 43200
-    proxy: 🟢 直连
+    proxy: 直连
     url: "oldurl"
 # 用于下载订阅时指定UA
 global-ua: clash.meta
@@ -25,7 +25,7 @@ rule-anchor:
   pr:
     &pr {
       type: select,
-      proxies: [节点选择, ♻️ 自动选择, 🟢 直连, REJECT],
+      proxies: [节点选择, 自动选择, 直连, REJECT],
       use: [allGroups],
       disable-udp: false,
     }
