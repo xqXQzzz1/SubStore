@@ -129,13 +129,13 @@ dns:
     geoip: true
     geoip-code: CN
   fake-ip-filter:
-    - rule-set:fakeipfilter_cn
-    - rule-set:fakeipfilter_!cn
-    - rule-set:private_domain
     - rule-set:cn_domain
+    - rule-set:private_domain
+    - rule-set:fakeipfilter_cn
+    - rule-set:steamcn_domain
     - rule-set:microsoftcn_domain
     - rule-set:applecn_domain
-    - rule-set:steamcn_domain
+    - rule-set:fakeipfilter_!cn
 
 proxies:
   - name: "直连"
@@ -215,11 +215,6 @@ rule-providers:
       <<: *class,
       url: "https://raw.githubusercontent.com/xqXQzzz1/clashpref/main/own/ownproxy.yaml",
     }
-  ai:
-    {
-      <<: *classt,
-      url: "https://cdn.jsdelivr.net/gh/Coldvvater/Mononoke@refs/heads/master/mihomo/Rules/AI.list",
-    }
   Copilot_No_Resolve:
     {
       <<: *class,
@@ -284,11 +279,6 @@ rule-providers:
     {
       <<: *class,
       url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@refs/heads/master/rule/Clash/Global/Global_Classical_No_Resolve.yaml",
-    }
-  geolocation-!cn:
-    {
-      <<: *domain,
-      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs",
     }
   Epic_No_Resolve:
     {
@@ -453,6 +443,7 @@ rule-providers:
     }
 rules:
   - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
+  # 自用规则
   - RULE-SET,owngame,游戏代理,no-resolve
   - RULE-SET,owngamecom,游戏论坛,no-resolve
   - RULE-SET,own,砖块代理,no-resolve
@@ -460,20 +451,21 @@ rules:
   - RULE-SET,owndirect,全球直连,no-resolve
   - RULE-SET,ownmedia,国外媒体,no-resolve
   - RULE-SET,ownproxy,节点选择,no-resolve
+  # 本地规则
+  - RULE-SET,private_ip,全球直连,no-resolve
   - RULE-SET,private_domain,全球直连,no-resolve
+  # 域名规则
+  - RULE-SET,ai_domain,AI,no-resolve
   - RULE-SET,SteamCN_No_Resolve,全球直连,no-resolve
   - RULE-SET,steamcn_domain,全球直连,no-resolve
   - RULE-SET,GameDownloadCN_No_Resolve,全球直连,no-resolve
   - RULE-SET,Steam_No_Resolve,游戏论坛,no-resolve
   - RULE-SET,Epic_No_Resolve,游戏论坛,no-resolve
-  - RULE-SET,ai_domain,AI,no-resolve
-  - RULE-SET,ai,AI,no-resolve
   - RULE-SET,applecn_domain,全球直连,no-resolve
   - RULE-SET,apple_domain,Apple,no-resolve
-  - RULE-SET,microsoftcn_domain,全球直连
+  - RULE-SET,microsoftcn_domain,全球直连,no-resolve
   - RULE-SET,microsoft_domain,微软服务,no-resolve
   - RULE-SET,Copilot_No_Resolve,AI,no-resolve
-  - RULE-SET,netflix_ip,国外媒体,no-resolve
   - RULE-SET,Porn,国外媒体,no-resolve
   - RULE-SET,TikTok_No_Resolve,国外媒体,no-resolve
   - RULE-SET,GlobalMedia_Classical_No_Resolve,国外媒体,no-resolve
@@ -481,9 +473,11 @@ rules:
   - RULE-SET,Twitter_No_Resolve,社交软件,no-resolve
   - RULE-SET,Instagram_No_Resolve,社交软件,no-resolve
   - RULE-SET,Facebook_No_Resolve,社交软件,no-resolve
-  - RULE-SET,telegram_ip,社交软件,no-resolve
-  - RULE-SET,geolocation-!cn,节点选择,no-resolve
-  - RULE-SET,Global_Classical_No_Resolve,节点选择,no-resolve
-  - RULE-SET,cn!_domain,节点选择
+  - RULE-SET,cn!_domain,节点选择,no-resolve
+  # ip规则
+  - RULE-SET,telegram_ip,社交软件
+  - RULE-SET,google_ip,节点选择
+  - RULE-SET,netflix_ip,国外媒体
   - RULE-SET,cn_ip,全球直连
+  # 匹配
   - MATCH,漏网之鱼
