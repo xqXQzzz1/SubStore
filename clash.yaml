@@ -3,19 +3,19 @@ proxy-providers:
   allGroups:
     type: http
     interval: 86400
-    health-check:
-      enable: false
-      url: https://www.google.com/generate_204
-      interval: 0
+    # health-check:
+    #   enable: false
+    #   url: https://www.google.com/generate_204
+    #   interval: 0
     proxy: 直连
     url: "oldurl"
   autoGroups:
     type: http
     interval: 86400
-    health-check:
-      enable: true
-      url: https://www.google.com/generate_204
-      interval: 0
+    # health-check:
+    #   enable: true
+    #   url: https://www.google.com/generate_204
+    #   interval: 0
     proxy: 直连
     url: "oldurl"
 # 用于下载订阅时指定UA
