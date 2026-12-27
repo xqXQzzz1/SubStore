@@ -4,7 +4,7 @@ proxy-providers:
     type: http
     interval: 86400
     health-check:
-      enable: true
+      enable: false
       url: https://www.google.com/generate_204
       interval: 0
     proxy: 直连
@@ -13,7 +13,7 @@ proxy-providers:
     type: http
     interval: 86400
     health-check:
-      enable: false
+      enable: true
       url: https://www.google.com/generate_204
       interval: 0
     proxy: 直连
